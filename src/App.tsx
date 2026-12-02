@@ -1,7 +1,37 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import GiftBox, { type GiftBoxHandle } from '../giftbox/giftbox';
+import MasksDemo from '../css-masks/MasksDemo';
 
 export default function App() {
+  const [hash, setHash] = useState(() => window.location.hash);
+  useEffect(() => {
+    const onHash = () => setHash(window.location.hash);
+    window.addEventListener('hashchange', onHash);
+    return () => window.removeEventListener('hashchange', onHash);
+  }, []);
+
+  return (
+    <>
+      <nav className="fixed top-4 right-4 z-20 flex gap-1 rounded-full bg-white/10 p-1 text-sm text-white backdrop-blur">
+        <a href="#" className={`rounded-full px-3 py-1 ${hash !== '#masks' ? 'bg-white text-black' : ''}`}>
+          Gift box
+        </a>
+        <a href="#masks" className={`rounded-full px-3 py-1 ${hash === '#masks' ? 'bg-white text-black' : ''}`}>
+          Masks
+        </a>
+      </nav>
+      {hash === '#masks' ? (
+        <main className="min-h-dvh bg-neutral-950 text-white">
+          <MasksDemo />
+        </main>
+      ) : (
+        <GiftBoxDemo />
+      )}
+    </>
+  );
+}
+
+function GiftBoxDemo() {
   const gift = useRef<GiftBoxHandle>(null);
   const [revealed, setRevealed] = useState(false);
 

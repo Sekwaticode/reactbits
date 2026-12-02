@@ -11,5 +11,5 @@
     "isolatedModules": true,
     "types": ["vite/client"]
   },
-  "include": ["src", "giftbox", "vite.config.ts"]
+  "include": ["src", "giftbox", "css-masks", "vite.config.ts"]
 }

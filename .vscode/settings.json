@@ -1,0 +1,8 @@
+{
+  // Tailwind v4 at-rules (@utility, @source, @theme, @apply...) are valid; VS Code's CSS linter doesn't know them.
+  "css.lint.unknownAtRules": "ignore",
+  // With the Tailwind CSS IntelliSense extension installed, this also gives class/at-rule completions.
+  "files.associations": {
+    "*.css": "tailwindcss"
+  }
+}
